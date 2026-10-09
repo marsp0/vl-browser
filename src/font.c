@@ -11,6 +11,7 @@
 
 #include <assert.h>
 #include <string.h>
+#include <stdlib.h>
 
 #include "util/utf8.h"
 #include "util/file.h"
@@ -20,7 +21,6 @@
 /*      defines     */
 /********************/
 
-#define UNKNOWN_ERROR   "Unknown symbol"
 #define LINE_CAP        2048
 #define TMP_CAP         100
 #define BLOCK_SIZE      40
@@ -37,22 +37,10 @@ typedef enum
     PARSER_STATE_ATTR_VALUE_INT,
 } parser_state_e;
 
-typedef struct
-{
-    uint32_t cp;
-    int32_t x;
-    int32_t y;
-    int32_t width;
-    int32_t height;
-    int32_t x_offset;
-    int32_t y_offset;
-    int32_t x_advance;
-} char_data_t;
-
 typedef struct block_t
 {
     uint32_t code_points[BLOCK_SIZE];
-    char_data_t char_data[BLOCK_SIZE];
+    font_glyph_t glyphs[BLOCK_SIZE];
     struct block_t* next;
 } block_t;
 
@@ -71,12 +59,56 @@ static uint32_t tmp_size                = 0;
 static const unsigned char txt_path[]   = "./fonts/fira-code-regular.txt";
 // static const unsigned char bmp_path[] = "./fonts/fira-code-regular.bmp";
 
+static bool is_eof                      = false;
 static unsigned char line[LINE_CAP]     = { 0 };
 static uint32_t line_size               = 0;
+
+static block_t* first                   = NULL;
 
 /********************/
 /* static functions */
 /********************/
+
+
+void append_glyph(font_glyph_t* glyph)
+{
+    printf("char id=%d\n", glyph->cp);
+    // find free block
+    block_t* block = NULL;
+    if (!first)
+    {
+        first = malloc(sizeof(block_t));
+        memset(first, 0, sizeof(block_t));
+        block = first;
+    }
+    else
+    {
+        block = first;
+        while (block->next) { block = block->next; }
+    }
+
+    // find free index
+    uint32_t idx = 0;
+    for (uint32_t i = 0; i < BLOCK_SIZE; i++)
+    {
+        if (block->code_points[i] != 0) { continue; }
+
+        idx = i;
+        break;
+    }
+
+    block->code_points[idx] = glyph->cp;
+    memcpy(&(block->glyphs[idx]), glyph, sizeof(font_glyph_t));
+    idx++;
+
+    if (idx == BLOCK_SIZE)
+    {
+        block_t* new = malloc(sizeof(block_t));
+        memset(new, 0, sizeof(block_t));
+        block->next = new;
+    }
+}
+
 
 static void reset_tmp_buf()
 {
@@ -114,9 +146,9 @@ static int32_t tmp_buf_to_int()
 }
 
 
-static char_data_t parse_char_data()
+static font_glyph_t font_parse_glyph_data()
 {
-    char_data_t char_data   = { 0 };
+    font_glyph_t glyph      = { 0 };
     parser_state_e state    = PARSER_STATE_DATA;
     bool run                = true;
     uint32_t cur            = 5;
@@ -155,19 +187,19 @@ static char_data_t parse_char_data()
                     state                   = PARSER_STATE_ATTR_VALUE_INT;
                     reset_tmp_buf();
 
-                    if (attr_name == id)            { uint_field = &char_data.cp; state = PARSER_STATE_ATTR_VALUE_UINT; }
-                    else if (attr_name == x)        { int_field = &char_data.x;         }
-                    else if (attr_name == y)        { int_field = &char_data.y;         }
-                    else if (attr_name == width)    { int_field = &char_data.width;     }
-                    else if (attr_name == height)   { int_field = &char_data.height;    }
-                    else if (attr_name == x_offset) { int_field = &char_data.x_offset;  }
-                    else if (attr_name == y_offset) { int_field = &char_data.y_offset;  }
-                    else if (attr_name == x_advance){ int_field = &char_data.x_advance; }
-                    else                            { int_field = &tmp_int;             }
+                    if (attr_name == id)            { uint_field = &glyph.cp; state = PARSER_STATE_ATTR_VALUE_UINT; }
+                    else if (attr_name == x)        { int_field = &glyph.x;         }
+                    else if (attr_name == y)        { int_field = &glyph.y;         }
+                    else if (attr_name == width)    { int_field = &glyph.width;     }
+                    else if (attr_name == height)   { int_field = &glyph.height;    }
+                    else if (attr_name == x_offset) { int_field = &glyph.x_offset;  }
+                    else if (attr_name == y_offset) { int_field = &glyph.y_offset;  }
+                    else if (attr_name == x_advance){ int_field = &glyph.x_advance; }
+                    else                            { int_field = &tmp_int;         }
                 }
                 else
                 {
-                    assert(false && UNKNOWN_ERROR);
+                
                 }
                 break;
 
@@ -178,63 +210,68 @@ static char_data_t parse_char_data()
                     tmp_size++;
                     assert(tmp_size < TMP_CAP);
                 }
-                else if (c == ' ' || c == '\n')
+                else if (c == ' ' || c == '\n' || is_eof)
                 {
                     state       = PARSER_STATE_DATA;
                     *uint_field = tmp_buf_to_uint();
                 }
                 else
                 {
-                    assert(false && UNKNOWN_ERROR);
+                
                 }
                 break;
 
             case PARSER_STATE_ATTR_VALUE_INT:
-                if (utf8_is_digit(c) || c == '-')
+                if (c == '-')
+                {
+                
+
+                    tmp[tmp_size] = c;
+                    tmp_size++;
+                }
+                if (utf8_is_digit(c))
                 {
                     tmp[tmp_size] = c;
                     tmp_size++;
                     assert(tmp_size < TMP_CAP);
                 }
-                else if (c == ' ' || c == '\n')
+                else if (c == ' ' || c == '\n' || is_eof)
                 {
                     state       = PARSER_STATE_DATA;
                     *int_field  = tmp_buf_to_int();
                 }
                 else
                 {
-                    assert(false && UNKNOWN_ERROR);
+                
                 }
                 break;
 
             default:
-                assert(false && UNKNOWN_ERROR);
+            
                 break;
         }
 
         if (consume) { cur++; }
     }
 
-    return char_data;
+    return glyph;
 }
 
 
 static void font_init_data()
 {
     FILE* file = fopen(txt_path, "r");
-    bool is_eof = false;
 
     assert(file && "Default font data missing");
 
     is_eof = file_read_line(file, line, &line_size, LINE_CAP);
 
-    while (line_size > 0 && !is_eof)
+    while (line_size > 0)
     {
         if (line[0] == 'c' && line[1] == 'h' && line[2] == 'a' && line[3] == 'r' && line[4] == ' ')
         {
-            char_data_t char_data = parse_char_data();
-
-            assert(&char_data);
+            font_glyph_t glyph = font_parse_glyph_data();
+            append_glyph(&glyph);
         }
 
         is_eof = file_read_line(file, line, &line_size, LINE_CAP);
@@ -260,7 +297,44 @@ void font_init()
 }
 
 
+font_glyph_t font_get_glyph(uint32_t cp)
+{
+    block_t* cur = first;
+    font_glyph_t* glyphs = NULL;
+    uint32_t* code_points = NULL;
+    uint32_t idx = 0;
+
+    while (true)
+    {
+        if (cur->code_points[BLOCK_SIZE - 1] > cp) { break; }
+
+        cur = cur->next;
+    }
+
+    code_points = cur->code_points;
+    glyphs = cur->glyphs;
+
+    for (uint32_t i = 0; i < BLOCK_SIZE; i++)
+    {
+        if (code_points[i] == cp)
+        {
+            idx = i;
+            break;
+        }
+    }
+
+    return glyphs[idx];
+}
+
+
 void font_free()
 {
-    
+    if (!first) { return; }
+
+    while (first)
+    {
+        block_t* b = first->next;
+        free(first);
+        first = b;
+    }
 }
