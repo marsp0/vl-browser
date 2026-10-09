@@ -1,7 +1,8 @@
 #include "global_modules.h"
 
+#include "font.h"
+
 #include "platform/opengl.h"
-#include "platform/fonts.h"
 
 #include "dom/hash_str.h"
 
@@ -23,10 +24,11 @@
 
 void global_modules_init()
 {
-    platform_fonts_init();
-    platform_opengl_init();
-
     hash_str_pool_new();
+
+    font_init();
+
+    platform_opengl_init();
 
     html_tags_init();
     html_attrs_init();
@@ -50,6 +52,8 @@ void global_modules_init()
 
 void global_modules_free()
 {
+    font_free();
+
     hash_str_pool_free();
 
     html_tokenizer_global_free();
@@ -58,6 +62,4 @@ void global_modules_free()
     css_parser_types_free();
     css_tokenizer_types_free();
     css_tokenizer_global_free();
-
-    platform_fonts_free();
 }
