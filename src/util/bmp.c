@@ -173,8 +173,8 @@ bmp_image_t* bmp_new(const unsigned char* path)
     read_bytes(4);      // profile size
     read_bytes(4);      // reserved
 
-    uint32_t data_size  = (uint32_t)w * (uint32_t)h * 4;
     uint32_t read       = 0;
+    uint32_t data_size  = (uint32_t)w * (uint32_t)h * 4;
     unsigned char* data = malloc(sizeof(char) * data_size);
 
     for (uint32_t i = buf_cur; i < BUF_CAP; i++)
