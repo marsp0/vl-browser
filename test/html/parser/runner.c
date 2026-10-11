@@ -470,5 +470,7 @@ void test_html_parser()
         test_file = files[i];
 
         while (!is_eof) { TEST_CASE(run_parser_test) }
+
+        fclose(file);
     }
 }

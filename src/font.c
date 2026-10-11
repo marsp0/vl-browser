@@ -13,6 +13,7 @@
 #include <string.h>
 #include <stdlib.h>
 
+#include "util/bmp.h"
 #include "util/utf8.h"
 #include "util/file.h"
 #include "dom/hash_str.h"
@@ -57,7 +58,7 @@ static unsigned char tmp[TMP_CAP]       = { 0 };
 static uint32_t tmp_size                = 0;
 
 static const unsigned char txt_path[]   = "./fonts/fira-code-regular.txt";
-// static const unsigned char bmp_path[] = "./fonts/fira-code-regular.bmp";
+static const unsigned char bmp_path[]   = "./fonts/fira-code-regular.bmp";
 
 static bool is_eof                      = false;
 static unsigned char line[LINE_CAP]     = { 0 };
@@ -72,7 +73,6 @@ static block_t* first                   = NULL;
 
 void append_glyph(font_glyph_t* glyph)
 {
-    printf("char id=%d\n", glyph->cp);
     // find free block
     block_t* block = NULL;
     if (!first)
@@ -276,6 +276,16 @@ static void font_init_data()
 
         is_eof = file_read_line(file, line, &line_size, LINE_CAP);
     }
+
+    fclose(file);
+}
+
+
+static void font_init_atlas()
+{
+    bmp_image_t* img = bmp_new(bmp_path);
+
+    assert(img);
 }
 
 /********************/
@@ -293,7 +303,7 @@ void font_init()
     y_offset              = hash_str_new("yoffset", 7);
     x_advance             = hash_str_new("xadvance", 8);
     font_init_data();
-    // font_init_atlas();
+    font_init_atlas();
 }
 
 

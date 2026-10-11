@@ -58,3 +58,37 @@ bool file_read_line(FILE* file, unsigned char* line, uint32_t* line_size, uint32
 
     return feof(file) != 0;
 }
+
+
+uint32_t le_bytes_uint32(const unsigned char* tmp, uint32_t tmp_size)
+{
+    if (tmp_size == 0 || tmp_size > 4) { return 0; }
+
+    uint32_t n = 0;
+
+    for (uint32_t i = 0; i < tmp_size; i++)
+    {
+        n += tmp[i] << (8 * i);
+    }
+
+    return n;
+}
+
+
+int32_t le_bytes_int32(const unsigned char* tmp, uint32_t tmp_size)
+{
+    if (tmp_size == 0 || tmp_size > 4) { return 0; }
+
+    int32_t n = 0;
+
+    for (uint32_t i = 0; i < tmp_size - 1; i++)
+    {
+        n += tmp[i] << (8 * i);
+    }
+
+    unsigned char c = tmp[tmp_size];
+    uint8_t sign = c & 0x80;
+    n += (c & 0x7f) << ((tmp_size - 1) * 8);
+
+    return sign == 0 ? n : -n;
+}
