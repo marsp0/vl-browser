@@ -19,7 +19,7 @@ jobs:
       shell: bash
       run: |
         sudo apt-get update
-        sudo apt-get install -y build-essential libegl1 libgl-dev libegl-dev git
+        sudo apt-get install -y build-essential libegl1 libgl-dev libegl-dev python3-gcovr
         mkdir ./out
 
     - name: Build Browser (release)
@@ -52,10 +52,11 @@ jobs:
       shell: bash
       run: find ./out/ -name "tvl-test_*" -type f -delete
 
-    - name: Generate HTML Report
-      uses: threeal/gcovr-action@v1.2.0
+    - name: Run gcovr
+      shell: bash
+      run: gcovr --html-details coverage.html --html-theme github.green --html-title Coverage Report
+
+    - uses: actions/upload-artifact@v7
       with:
-        html-out: coverage.html
-        html-details: true
-        html-title: My Project Test Coverage Report
-        html-theme: github.green
+        path: ./coverage.html
+        archive: false
