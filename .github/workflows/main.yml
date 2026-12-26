@@ -59,9 +59,17 @@ jobs:
         for name in $(git diff --name-only origin/master); do
             # skip files that are not source code
             [[ $name == src/* && $name == *.c ]] || continue
+
             filepath="./out/${name}"
-            outpath=${name//\//#}
-            gcov -a -b -p -t "$filepath" > "./out/gcov/${outpath}.gcov"
+
+            #replace "/" with "#"
+            outpath="./out/gcov/${name//\//#}.txt"
+
+            # generate full report
+            gcov -a -b -p -t "$filepath" > "$outpath"
+
+            # generate summary
+            cat $outpath | grep -H '^function .* called ' >> ./out/gcov/report.txt
         done
 
     - uses: actions/upload-artifact@v7
