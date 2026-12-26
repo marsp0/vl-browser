@@ -1,6 +1,6 @@
 #include "global_modules.h"
 
-#include "platform/opengl.h"
+#include "util/time.h"
 
 #include "dom/hash_str.h"
 
@@ -22,14 +22,13 @@
 
 void global_modules_init()
 {
-    platform_opengl_init();
+    time_init();
 
     hash_str_pool_new();
     html_named_char_ref_map_init();
     html_tokenizer_global_init();
     css_tokenizer_global_init();
 
-    // constants
     html_tags_init();
     svg_tags_init();
     mathml_tags_init();

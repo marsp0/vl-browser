@@ -2,10 +2,10 @@
 #include <stdint.h>
 #include <time.h>
 
+#include "util/time.h"
 #include "global_modules.h"
 
 #include "platform/platform.h"
-#include "time_utils.h"
 
 int main()
 {
@@ -15,24 +15,25 @@ int main()
     global_modules_init();
     platform_init();
 
-    struct timespec start   = { 0 };
-    struct timespec end     = { 0 };
-    struct timespec diff    = { 0 };
-    struct timespec dur     = { 0 };
-    struct timespec rem     = { 0 };
+    timestamp_t start;
+    timestamp_t end;
+    timestamp_t diff;
+    timestamp_t frame_time = 16 * MILLISECOND;
+    struct timespec sleep_timer = { 0, 0 };
 
     while (platform_should_run())
     {
-        clock_gettime(CLOCK_MONOTONIC, &start);
+        start = time_now();
 
         platform_process_events();
 
-        clock_gettime(CLOCK_MONOTONIC, &end);
-        diff = time_diff(start, end);
-        if (diff.tv_sec == 0 && diff.tv_nsec < 16000000L)
+        end = time_now();
+        diff = end - start;
+
+        if (frame_time > diff)
         {
-            dur.tv_nsec = 16000000L - diff.tv_nsec;
-            nanosleep(&dur, &rem);
+            sleep_timer.tv_nsec = frame_time - diff;
+            nanosleep(&sleep_timer, NULL);
         }
     }
 
