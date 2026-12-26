@@ -59,8 +59,8 @@ static hash_str_t x_advance             = 0;
 static unsigned char tmp[TMP_CAP]       = { 0 };
 static uint32_t tmp_size                = 0;
 
-static const unsigned char txt_path[]   = "./fonts/fira-code-regular.txt";
-static const unsigned char bmp_path[]   = "./fonts/fira-code-regular.bmp";
+static const unsigned char txt_path[]   = "./data/fira-code-regular.txt";
+static const unsigned char bmp_path[]   = "./data/fira-code-regular.bmp";
 
 static bool is_eof                      = false;
 static unsigned char line[LINE_CAP]     = { 0 };
