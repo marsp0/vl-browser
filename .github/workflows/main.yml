@@ -60,6 +60,7 @@ jobs:
             # skip files that are not source code
             [[ $name == src/* && $name == *.c ]] || continue
             filepath="./out/${name}"
-            gcov -a -b -p -t "$filepath" > "./out/tmp/${name}.gcov"
+            outpath=${filepath//\//#}
+            gcov -a -b -p -t "$filepath" > "./out/tmp/${outpath}.gcov"
         done
         ls ./out/tmp
