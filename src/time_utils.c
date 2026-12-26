@@ -1,51 +1,51 @@
-/*
- * Notes
- * 
- */
-
-/********************/
-/*     includes     */
-/********************/
-
 #include "time_utils.h"
 
-#include <assert.h>
+#include <stdint.h>
+#include <stdbool.h>
+
+/********************
+ *  Notes
+ *
+ ********************/
 
 /********************/
 /*      defines     */
 /********************/
 
-
 /********************/
 /* static variables */
 /********************/
 
+static timestamp_t offset 	= 0;
+static bool initialized 	= false;
 
 /********************/
 /* static functions */
 /********************/
 
-
 /********************/
 /* public functions */
 /********************/
 
-struct timespec time_diff(struct timespec start, struct timespec end)
+void time_init()
 {
-    assert((start.tv_sec <= end.tv_sec) && "start cannot be bigger than end");
+	if (initialized)
+	{
+		return;
+	}
 
-    struct timespec diff = { 0 };
-    diff.tv_sec = end.tv_sec - start.tv_sec;
+	struct timespec time;
+	clock_gettime(CLOCK_REALTIME, &time);
+	offset = time.tv_sec;
+	initialized = true;
+}
 
-    if (end.tv_nsec < start.tv_nsec)
-    {
-        diff.tv_sec--;
-        diff.tv_nsec = 1000000000L - (start.tv_nsec - end.tv_nsec);
-    }
-    else
-    {
-        diff.tv_nsec = end.tv_nsec - start.tv_nsec;
-    }
+timestamp_t time_now()
+{
+    if (!initialized) { time_init(); }
 
-    return diff;
+	struct timespec time;
+	clock_gettime(CLOCK_REALTIME, &time);
+	
+	return (time.tv_sec - offset) * SECOND + time.tv_nsec;
 }

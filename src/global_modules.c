@@ -1,5 +1,7 @@
 #include "global_modules.h"
 
+#include "time_utils.h"
+
 #include "platform/opengl.h"
 
 #include "dom/hash_str.h"
@@ -22,6 +24,7 @@
 
 void global_modules_init()
 {
+    time_init();
     platform_opengl_init();
 
     hash_str_pool_new();
