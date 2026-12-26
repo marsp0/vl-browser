@@ -55,12 +55,15 @@ jobs:
     - name: Run GCOV on changed files
       shell: bash
       run: |
-        mkdir -p ./out/tmp
+        mkdir -p ./out/gcov
         for name in $(git diff --name-only origin/master); do
             # skip files that are not source code
             [[ $name == src/* && $name == *.c ]] || continue
             filepath="./out/${name}"
             outpath=${filepath//\//#}
-            gcov -a -b -p -t "$filepath" > "./out/tmp/${outpath}.gcov"
+            echo $filepath
+            echo $outpath
+            echo "./out/gcov/${outpath}.gcov"
+            gcov -a -b -p -t "$filepath" > "./out/gcov/${outpath}.gcov"
         done
-        ls ./out/tmp
+        ls ./out/gcov
