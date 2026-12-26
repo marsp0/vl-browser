@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  Build:
+  build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
@@ -37,7 +37,9 @@ jobs:
 
     - name: Run gcovr
       shell: bash
-      run: gcovr -o coverage.html 
+      run: |
+        mkdir -p public
+        gcovr -o ./public/index.html 
                  --html-self-contained 
                  --html-nested 
                  --html-single-page 
@@ -48,5 +50,22 @@ jobs:
 
     - uses: actions/upload-artifact@v7
       with:
-        path: ./coverage.html
+        path: ./public/index.html
         archive: false
+
+    - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
