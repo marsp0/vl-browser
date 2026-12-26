@@ -21,4 +21,3 @@ Overall goals for this project:
 ## Useful links
 
 - [How browsers Work](https://taligarsiel.com/projects/howbrowserswork1.html) by Tali Garsiel
-- [ ]
