@@ -2,7 +2,7 @@ name: gcovr - gh page
 
 on:
   push:
-    branches: ci/gh-page
+    branches: master
   workflow_dispatch:
 
 jobs:
