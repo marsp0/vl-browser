@@ -40,10 +40,8 @@ jobs:
       run: |
         mkdir -p docs
         gcovr -o ./docs/index.html \
-                 --html-self-contained \
                  --html-nested \
                  --html-title "Coverage Report" \
-                 --no-html-syntax-highlighting \
                  ./out/src
 
     - uses: actions/upload-pages-artifact@v4
