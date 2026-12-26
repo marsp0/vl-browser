@@ -21,34 +21,38 @@
 /* static variables */
 /********************/
 
-PFNGLENABLEPROC                   glEnable;
-PFNGLDISABLEPROC                  glDisable;
-PFNGLBLENDFUNCPROC                glBlendFunc;
-PFNGLVIEWPORTPROC                 glViewport;
-PFNGLCLEARCOLORPROC               glClearColor;
-PFNGLCLEARPROC                    glClear;
-PFNGLDRAWARRAYSPROC               glDrawArrays;
-PFNGLCREATEBUFFERSPROC            glCreateBuffers;
-PFNGLNAMEDBUFFERSTORAGEPROC       glNamedBufferStorage;
-PFNGLBINDVERTEXARRAYPROC          glBindVertexArray;
-PFNGLCREATEVERTEXARRAYSPROC       glCreateVertexArrays;
-PFNGLVERTEXARRAYATTRIBBINDINGPROC glVertexArrayAttribBinding;
-PFNGLVERTEXARRAYVERTEXBUFFERPROC  glVertexArrayVertexBuffer;
-PFNGLVERTEXARRAYATTRIBFORMATPROC  glVertexArrayAttribFormat;
-PFNGLENABLEVERTEXARRAYATTRIBPROC  glEnableVertexArrayAttrib;
-PFNGLCREATESHADERPROGRAMVPROC     glCreateShaderProgramv;
-PFNGLGETPROGRAMIVPROC             glGetProgramiv;
-PFNGLGETPROGRAMINFOLOGPROC        glGetProgramInfoLog;
-PFNGLGENPROGRAMPIPELINESPROC      glGenProgramPipelines;
-PFNGLUSEPROGRAMSTAGESPROC         glUseProgramStages;
-PFNGLBINDPROGRAMPIPELINEPROC      glBindProgramPipeline;
-PFNGLPROGRAMUNIFORMMATRIX2FVPROC  glProgramUniformMatrix2fv;
-PFNGLBINDTEXTUREUNITPROC          glBindTextureUnit;
-PFNGLCREATETEXTURESPROC           glCreateTextures;
-PFNGLTEXTUREPARAMETERIPROC        glTextureParameteri;
-PFNGLTEXTURESTORAGE2DPROC         glTextureStorage2D;
-PFNGLTEXTURESUBIMAGE2DPROC        glTextureSubImage2D;
-PFNGLDEBUGMESSAGECALLBACKPROC     glDebugMessageCallback;
+PFNGLENABLEPROC                     glEnable;
+PFNGLDISABLEPROC                    glDisable;
+PFNGLBLENDFUNCPROC                  glBlendFunc;
+PFNGLVIEWPORTPROC                   glViewport;
+PFNGLCLEARCOLORPROC                 glClearColor;
+PFNGLCLEARPROC                      glClear;
+PFNGLDRAWARRAYSPROC                 glDrawArrays;
+PFNGLCREATEBUFFERSPROC              glCreateBuffers;
+PFNGLNAMEDBUFFERSTORAGEPROC         glNamedBufferStorage;
+PFNGLBINDVERTEXARRAYPROC            glBindVertexArray;
+PFNGLCREATEVERTEXARRAYSPROC         glCreateVertexArrays;
+PFNGLVERTEXARRAYATTRIBBINDINGPROC   glVertexArrayAttribBinding;
+PFNGLVERTEXARRAYVERTEXBUFFERPROC    glVertexArrayVertexBuffer;
+PFNGLVERTEXARRAYATTRIBFORMATPROC    glVertexArrayAttribFormat;
+PFNGLENABLEVERTEXARRAYATTRIBPROC    glEnableVertexArrayAttrib;
+PFNGLCREATESHADERPROGRAMVPROC       glCreateShaderProgramv;
+PFNGLGETPROGRAMIVPROC               glGetProgramiv;
+PFNGLGETPROGRAMINFOLOGPROC          glGetProgramInfoLog;
+PFNGLGENPROGRAMPIPELINESPROC        glGenProgramPipelines;
+PFNGLUSEPROGRAMSTAGESPROC           glUseProgramStages;
+PFNGLBINDPROGRAMPIPELINEPROC        glBindProgramPipeline;
+PFNGLPROGRAMUNIFORMMATRIX2FVPROC    glProgramUniformMatrix2fv;
+PFNGLGENTEXTURESPROC                glGenTextures;
+PFNGLBINDTEXTUREPROC                glBindTexture;
+PFNGLBINDTEXTUREUNITPROC            glBindTextureUnit;
+PFNGLCREATETEXTURESPROC             glCreateTextures;
+PFNGLTEXPARAMETERIPROC              glTexParameteri;
+PFNGLTEXIMAGE2DPROC                 glTexImage2D;
+PFNGLTEXTUREPARAMETERIPROC          glTextureParameteri;
+PFNGLTEXTURESTORAGE2DPROC           glTextureStorage2D;
+PFNGLTEXTURESUBIMAGE2DPROC          glTextureSubImage2D;
+PFNGLDEBUGMESSAGECALLBACKPROC       glDebugMessageCallback;
 
 /********************/
 /* static functions */
@@ -105,12 +109,20 @@ void platform_opengl_init()
     assert(glBindProgramPipeline);
     glProgramUniformMatrix2fv           = (PFNGLPROGRAMUNIFORMMATRIX2FVPROC)eglGetProcAddress("glProgramUniformMatrix2fv");
     assert(glProgramUniformMatrix2fv);
+    glGenTextures                       = (PFNGLGENTEXTURESPROC)eglGetProcAddress("glGenTextures");
+    assert(glGenTextures);
+    glBindTexture                       = (PFNGLBINDTEXTUREPROC)eglGetProcAddress("glBindTexture");
+    assert(glBindTexture);
     glBindTextureUnit                   = (PFNGLBINDTEXTUREUNITPROC)eglGetProcAddress("glBindTextureUnit");
     assert(glBindTextureUnit);
     glCreateTextures                    = (PFNGLCREATETEXTURESPROC)eglGetProcAddress("glCreateTextures");
     assert(glCreateTextures);
+    glTexParameteri                     = (PFNGLTEXPARAMETERIPROC)eglGetProcAddress("glTexParameteri");
+    assert(glTexParameteri);
     glTextureParameteri                 = (PFNGLTEXTUREPARAMETERIPROC)eglGetProcAddress("glTextureParameteri");
     assert(glTextureParameteri);
+    glTexImage2D                        = (PFNGLTEXIMAGE2DPROC)eglGetProcAddress("glTexImage2D");
+    assert(glTexImage2D);
     glTextureStorage2D                  = (PFNGLTEXTURESTORAGE2DPROC)eglGetProcAddress("glTextureStorage2D");
     assert(glTextureStorage2D);
     glTextureSubImage2D                 = (PFNGLTEXTURESUBIMAGE2DPROC)eglGetProcAddress("glTextureSubImage2D");

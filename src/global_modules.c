@@ -26,9 +26,9 @@ void global_modules_init()
 {
     hash_str_pool_new();
 
-    font_init();
-
     platform_opengl_init();
+
+    font_init();
 
     html_tags_init();
     html_attrs_init();

@@ -18,6 +18,8 @@
 #include "util/file.h"
 #include "dom/hash_str.h"
 
+#include "platform/opengl.h"
+
 /********************/
 /*      defines     */
 /********************/
@@ -65,6 +67,8 @@ static unsigned char line[LINE_CAP]     = { 0 };
 static uint32_t line_size               = 0;
 
 static block_t* first                   = NULL;
+
+static uint32_t tex_id                  = 0;
 
 /********************/
 /* static functions */
@@ -284,8 +288,17 @@ static void font_init_data()
 static void font_init_atlas()
 {
     bmp_image_t* img = bmp_new(bmp_path);
-
     assert(img);
+
+    glGenTextures(1, &tex_id);
+    glBindTexture(GL_TEXTURE_2D, tex_id);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);	
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, img->width, img->height, 0, GL_RGBA, GL_UNSIGNED_BYTE, img->data);
+
+    free(img);
 }
 
 /********************/
@@ -334,6 +347,12 @@ font_glyph_t font_get_glyph(uint32_t cp)
     }
 
     return glyphs[idx];
+}
+
+
+uint32_t font_get_atlas()
+{
+    return tex_id;
 }
 
 

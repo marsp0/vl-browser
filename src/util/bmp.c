@@ -173,18 +173,19 @@ bmp_image_t* bmp_new(const unsigned char* path)
     read_bytes(4);      // profile size
     read_bytes(4);      // reserved
 
-    uint32_t read       = 0;
     uint32_t data_size  = (uint32_t)w * (uint32_t)h * 4;
     unsigned char* data = malloc(sizeof(char) * data_size);
 
-    for (uint32_t i = buf_cur; i < BUF_CAP; i++)
+    for (uint32_t i = 0; i < data_size; i += 4)
     {
-        data[read] = buf[i];
-        read++;
-    }
+        read_bytes(4);
+        assert(tmp_size == 4);
 
-    uint32_t bytes_read = (uint32_t)fread(&data[read], sizeof(char), data_size - read, file);
-    assert(bytes_read == data_size - read);
+        data[i + 0] = tmp[1];
+        data[i + 1] = tmp[2];
+        data[i + 2] = tmp[3];
+        data[i + 3] = tmp[0];
+    }
 
     fclose(file);
     file = NULL;
