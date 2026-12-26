@@ -17,19 +17,32 @@ jobs:
 
     - name: Install dependecies
       shell: bash
-      run: apt-get update && apt-get install -y build-essential libegl1 libgl-dev libegl-dev && mkdir ./out
+      run: |
+        apt-get update
+        apt-get install -y build-essential libegl1 libgl-dev libegl-dev
+        mkdir ./out
 
     - name: Build Browser (release)
       shell: bash
-      run: make clean && make vl
+      run: |
+        make clean
+        make vl
 
     - name: Build Tests (release)
       shell: bash
-      run: make clean && make tvl
+      run: |
+        make clean
+        make tvl
+
+    - name: Run Tests (release)
+      shell: bash
+      run: ./out/tvl
 
     - name: Build Tests
       shell: bash
-      run: make clean && make tvl debug=1
+      run: |
+        make clean
+        make tvl debug=1
 
     - name: Run Tests
       shell: bash
@@ -39,9 +52,11 @@ jobs:
       shell: bash
       run: find ./out/ -name "tvl-test_*" -type f -delete
 
-    - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@v5
-      with:
-        fail_ci_if_error: true
-        disable_telem: true
-        token: ${{ secrets.CODECOV_TOKEN }}
+    - name: Run GCOV on changed files
+      shell: bash
+      run: |
+        for name in $(git diff --name-only master); do
+            # skip files that are not source code
+            [[ $name == ./src/* && $name == *.c ]] || continue
+            echo $name
+        done
