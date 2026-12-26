@@ -54,7 +54,7 @@ jobs:
 
     - name: Run gcovr
       shell: bash
-      run: gcovr --html-details coverage.html --html-theme github.green --html-title Coverage Report
+      run: gcovr --html-details coverage.html --html-theme github.green --html-title "Coverage Report" ./out
 
     - uses: actions/upload-artifact@v7
       with:
