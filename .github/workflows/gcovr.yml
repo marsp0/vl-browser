@@ -1,4 +1,4 @@
-name: gcovr
+name: gcovr - gh page
 
 on:
   push:
