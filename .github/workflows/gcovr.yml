@@ -1,4 +1,4 @@
-name: gcovr
+name: gcovr - gh page
 
 on:
   push:
@@ -6,12 +6,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  Build:
+  build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-      with:
-        fetch-depth: 0
 
     - name: Install dependecies
       shell: bash
@@ -37,16 +35,26 @@ jobs:
 
     - name: Run gcovr
       shell: bash
-      run: gcovr -o coverage.html 
-                 --html-self-contained 
-                 --html-nested 
-                 --html-single-page 
-                 --html-title "Coverage Report" 
-                 --no-html-syntax-highlighting 
-                 --print-summary
+      run: |
+        mkdir -p docs
+        gcovr -o ./docs/index.html \
+                 --html-nested \
+                 --html-title "Coverage Report" \
                  ./out/src
 
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-pages-artifact@v5
       with:
-        path: ./coverage.html
-        archive: false
+        path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
