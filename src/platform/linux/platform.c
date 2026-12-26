@@ -20,8 +20,6 @@
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 
-#include "platform/opengl.h"
-
 /********************/
 /*      defines     */
 /********************/
@@ -32,6 +30,35 @@
 /********************/
 /* static variables */
 /********************/
+
+PFNGLENABLEPROC                   glEnable;
+PFNGLDISABLEPROC                  glDisable;
+PFNGLBLENDFUNCPROC                glBlendFunc;
+PFNGLVIEWPORTPROC                 glViewport;
+PFNGLCLEARCOLORPROC               glClearColor;
+PFNGLCLEARPROC                    glClear;
+PFNGLDRAWARRAYSPROC               glDrawArrays;
+PFNGLCREATEBUFFERSPROC            glCreateBuffers;
+PFNGLNAMEDBUFFERSTORAGEPROC       glNamedBufferStorage;
+PFNGLBINDVERTEXARRAYPROC          glBindVertexArray;
+PFNGLCREATEVERTEXARRAYSPROC       glCreateVertexArrays;
+PFNGLVERTEXARRAYATTRIBBINDINGPROC glVertexArrayAttribBinding;
+PFNGLVERTEXARRAYVERTEXBUFFERPROC  glVertexArrayVertexBuffer;
+PFNGLVERTEXARRAYATTRIBFORMATPROC  glVertexArrayAttribFormat;
+PFNGLENABLEVERTEXARRAYATTRIBPROC  glEnableVertexArrayAttrib;
+PFNGLCREATESHADERPROGRAMVPROC     glCreateShaderProgramv;
+PFNGLGETPROGRAMIVPROC             glGetProgramiv;
+PFNGLGETPROGRAMINFOLOGPROC        glGetProgramInfoLog;
+PFNGLGENPROGRAMPIPELINESPROC      glGenProgramPipelines;
+PFNGLUSEPROGRAMSTAGESPROC         glUseProgramStages;
+PFNGLBINDPROGRAMPIPELINEPROC      glBindProgramPipeline;
+PFNGLPROGRAMUNIFORMMATRIX2FVPROC  glProgramUniformMatrix2fv;
+PFNGLBINDTEXTUREUNITPROC          glBindTextureUnit;
+PFNGLCREATETEXTURESPROC           glCreateTextures;
+PFNGLTEXTUREPARAMETERIPROC        glTextureParameteri;
+PFNGLTEXTURESTORAGE2DPROC         glTextureStorage2D;
+PFNGLTEXTURESUBIMAGE2DPROC        glTextureSubImage2D;
+PFNGLDEBUGMESSAGECALLBACKPROC     glDebugMessageCallback;
 
 static bool run                 = true;
 
@@ -51,25 +78,25 @@ static EGLint major             = 0;
 static EGLint minor             = 0;
 static EGLint count             = 0;
 
-static EGLint conf_attr[] = { EGL_SURFACE_TYPE,         EGL_WINDOW_BIT,
-                              EGL_CONFORMANT,           EGL_OPENGL_BIT,
-                              EGL_RENDERABLE_TYPE,      EGL_OPENGL_BIT,
-                              EGL_COLOR_BUFFER_TYPE,    EGL_RGB_BUFFER,
-                              EGL_RED_SIZE,             8,
-                              EGL_GREEN_SIZE,           8,
-                              EGL_BLUE_SIZE,            8,
-                              EGL_DEPTH_SIZE,           24,
-                              EGL_STENCIL_SIZE,         8,
-                              EGL_NONE };
+static EGLint conf_attr[]       = { EGL_SURFACE_TYPE,         EGL_WINDOW_BIT,
+                                    EGL_CONFORMANT,           EGL_OPENGL_BIT,
+                                    EGL_RENDERABLE_TYPE,      EGL_OPENGL_BIT,
+                                    EGL_COLOR_BUFFER_TYPE,    EGL_RGB_BUFFER,
+                                    EGL_RED_SIZE,             8,
+                                    EGL_GREEN_SIZE,           8,
+                                    EGL_BLUE_SIZE,            8,
+                                    EGL_DEPTH_SIZE,           24,
+                                    EGL_STENCIL_SIZE,         8,
+                                    EGL_NONE };
 
-static EGLint ctx_attr[] = {  EGL_CONTEXT_MAJOR_VERSION, 4,
-                              EGL_CONTEXT_MINOR_VERSION, 5,
-                              EGL_CONTEXT_OPENGL_PROFILE_MASK, EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT,
-                              EGL_NONE };
+static EGLint ctx_attr[]        = { EGL_CONTEXT_MAJOR_VERSION, 4,
+                                    EGL_CONTEXT_MINOR_VERSION, 5,
+                                    EGL_CONTEXT_OPENGL_PROFILE_MASK, EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT,
+                                    EGL_NONE };
 
-static EGLint surf_attr[] = { EGL_GL_COLORSPACE, EGL_GL_COLORSPACE_LINEAR, // or use EGL_GL_COLORSPACE_SRGB for sRGB framebuffer
-                              EGL_RENDER_BUFFER, EGL_BACK_BUFFER,
-                              EGL_NONE };
+static EGLint surf_attr[]       = { EGL_GL_COLORSPACE, EGL_GL_COLORSPACE_LINEAR, // or use EGL_GL_COLORSPACE_SRGB for sRGB framebuffer
+                                    EGL_RENDER_BUFFER, EGL_BACK_BUFFER,
+                                    EGL_NONE };
 
 /********************/
 /* static functions */
@@ -188,6 +215,67 @@ static void egl_init()
     }
 }
 
+
+void opengl_init()
+{
+    glEnable                            = (PFNGLENABLEPROC)eglGetProcAddress("glEnable");
+    assert(glEnable);
+    glDisable                           = (PFNGLDISABLEPROC)eglGetProcAddress("glDisable");
+    assert(glDisable);
+    glBlendFunc                         = (PFNGLBLENDFUNCPROC)eglGetProcAddress("glBlendFunc");
+    assert(glBlendFunc);
+    glViewport                          = (PFNGLVIEWPORTPROC)eglGetProcAddress("glViewport");
+    assert(glViewport);
+    glClearColor                        = (PFNGLCLEARCOLORPROC)eglGetProcAddress("glClearColor");
+    assert(glClearColor);
+    glClear                             = (PFNGLCLEARPROC)eglGetProcAddress("glClear");
+    assert(glClear);
+    glDrawArrays                        = (PFNGLDRAWARRAYSPROC)eglGetProcAddress("glDrawArrays");
+    assert(glDrawArrays);
+    glCreateBuffers                     = (PFNGLCREATEBUFFERSPROC)eglGetProcAddress("glCreateBuffers");
+    assert(glCreateBuffers);
+    glNamedBufferStorage                = (PFNGLNAMEDBUFFERSTORAGEPROC)eglGetProcAddress("glNamedBufferStorage");
+    assert(glNamedBufferStorage);
+    glBindVertexArray                   = (PFNGLBINDVERTEXARRAYPROC)eglGetProcAddress("glBindVertexArray");
+    assert(glBindVertexArray);
+    glCreateVertexArrays                = (PFNGLCREATEVERTEXARRAYSPROC)eglGetProcAddress("glCreateVertexArrays");
+    assert(glCreateVertexArrays);
+    glVertexArrayAttribBinding          = (PFNGLVERTEXARRAYATTRIBBINDINGPROC)eglGetProcAddress("glVertexArrayAttribBinding");
+    assert(glVertexArrayAttribBinding);
+    glVertexArrayVertexBuffer           = (PFNGLVERTEXARRAYVERTEXBUFFERPROC)eglGetProcAddress("glVertexArrayVertexBuffer");
+    assert(glVertexArrayVertexBuffer);
+    glVertexArrayAttribFormat           = (PFNGLVERTEXARRAYATTRIBFORMATPROC)eglGetProcAddress("glVertexArrayAttribFormat");
+    assert(glVertexArrayAttribFormat);
+    glEnableVertexArrayAttrib           = (PFNGLENABLEVERTEXARRAYATTRIBPROC)eglGetProcAddress("glEnableVertexArrayAttrib");
+    assert(glEnableVertexArrayAttrib);
+    glCreateShaderProgramv              = (PFNGLCREATESHADERPROGRAMVPROC)eglGetProcAddress("glCreateShaderProgramv");
+    assert(glCreateShaderProgramv);
+    glGetProgramiv                      = (PFNGLGETPROGRAMIVPROC)eglGetProcAddress("glGetProgramiv");
+    assert(glGetProgramiv);
+    glGetProgramInfoLog                 = (PFNGLGETPROGRAMINFOLOGPROC)eglGetProcAddress("glGetProgramInfoLog");
+    assert(glGetProgramInfoLog);
+    glGenProgramPipelines               = (PFNGLGENPROGRAMPIPELINESPROC)eglGetProcAddress("glGenProgramPipelines");
+    assert(glGenProgramPipelines);
+    glUseProgramStages                  = (PFNGLUSEPROGRAMSTAGESPROC)eglGetProcAddress("glUseProgramStages");
+    assert(glUseProgramStages);
+    glBindProgramPipeline               = (PFNGLBINDPROGRAMPIPELINEPROC)eglGetProcAddress("glBindProgramPipeline");
+    assert(glBindProgramPipeline);
+    glProgramUniformMatrix2fv           = (PFNGLPROGRAMUNIFORMMATRIX2FVPROC)eglGetProcAddress("glProgramUniformMatrix2fv");
+    assert(glProgramUniformMatrix2fv);
+    glBindTextureUnit                   = (PFNGLBINDTEXTUREUNITPROC)eglGetProcAddress("glBindTextureUnit");
+    assert(glBindTextureUnit);
+    glCreateTextures                    = (PFNGLCREATETEXTURESPROC)eglGetProcAddress("glCreateTextures");
+    assert(glCreateTextures);
+    glTextureParameteri                 = (PFNGLTEXTUREPARAMETERIPROC)eglGetProcAddress("glTextureParameteri");
+    assert(glTextureParameteri);
+    glTextureStorage2D                  = (PFNGLTEXTURESTORAGE2DPROC)eglGetProcAddress("glTextureStorage2D");
+    assert(glTextureStorage2D);
+    glTextureSubImage2D                 = (PFNGLTEXTURESUBIMAGE2DPROC)eglGetProcAddress("glTextureSubImage2D");
+    assert(glTextureSubImage2D);
+    glDebugMessageCallback              = (PFNGLDEBUGMESSAGECALLBACKPROC)eglGetProcAddress("glDebugMessageCallback");
+    assert(glDebugMessageCallback);
+}
+
 /********************/
 /* public functions */
 /********************/
@@ -195,6 +283,7 @@ static void egl_init()
 
 void platform_init()
 {
+    opengl_init();
     xcb_init();
     egl_init();
     run = true;

@@ -18,6 +18,7 @@ static void test_when_buffer_is_valid_then_return_normally()
     ASSERT_TRUE(is_valid);
 }
 
+
 static void test_when_buffer_contains_invalid_chars_then_raise()
 {
     char buffer[] = {   (char)0x41, (char)0x42,                             // ascii
@@ -30,6 +31,7 @@ static void test_when_buffer_contains_invalid_chars_then_raise()
     bool is_valid = utf8_validate(buffer, sizeof(buffer));
     ASSERT_FALSE(is_valid);
 }
+
 
 static void test_when_buffer_contains_continuation_byte_at_start_then_raise()
 {
@@ -44,6 +46,7 @@ static void test_when_buffer_contains_continuation_byte_at_start_then_raise()
     ASSERT_FALSE(is_valid);
 }
 
+
 static void test_when_buffer_contains_non_cont_byte_before_end_then_raise()
 {
     char buffer[] = {   (char)0x41, (char)0x42,                             // ascii
@@ -55,6 +58,7 @@ static void test_when_buffer_contains_non_cont_byte_before_end_then_raise()
     bool is_valid = utf8_validate(buffer, sizeof(buffer));
     ASSERT_FALSE(is_valid);
 }
+
 
 static void test_when_buffer_contains_overlong_encoding_then_raise()
 {
@@ -68,6 +72,7 @@ static void test_when_buffer_contains_overlong_encoding_then_raise()
     ASSERT_FALSE(is_valid);
 }
 
+
 static void test_when_buffer_contains_value_greater_than_max_allowed_then_raise()
 {
     char buffer[] = {   (char)0x41, (char)0x42,                             // ascii
@@ -80,6 +85,7 @@ static void test_when_buffer_contains_value_greater_than_max_allowed_then_raise(
     ASSERT_FALSE(is_valid);
 }
 
+
 static void test_when_code_point_is_ascii_then_read_one_byte()
 {
     uint32_t result;
@@ -89,6 +95,7 @@ static void test_when_code_point_is_ascii_then_read_one_byte()
     ASSERT_EQUAL(bytes_read, 1);
     ASSERT_EQUAL(result, '0');
 }
+
 
 static void test_when_code_point_is_2_bytes_then_read_2_bytes()
 {
@@ -100,6 +107,7 @@ static void test_when_code_point_is_2_bytes_then_read_2_bytes()
     ASSERT_EQUAL(result, 0x00c7);
 }
 
+
 static void test_when_code_point_is_3_bytes_then_read_3_bytes()
 {
     uint32_t result;
@@ -109,6 +117,7 @@ static void test_when_code_point_is_3_bytes_then_read_3_bytes()
     ASSERT_EQUAL(bytes_read, 3);
     ASSERT_EQUAL(result, 0x0ce9);
 }
+
 
 static void test_when_code_point_is_4_bytes_then_read_4_bytes()
 {
@@ -120,6 +129,7 @@ static void test_when_code_point_is_4_bytes_then_read_4_bytes()
     ASSERT_EQUAL(result, 0x010343);
 }
 
+
 static void test_when_2_byte_code_point_is_not_full_then_error()
 {
     uint32_t result = 0;
@@ -129,6 +139,7 @@ static void test_when_2_byte_code_point_is_not_full_then_error()
     ASSERT_EQUAL(bytes_read, -1);
     ASSERT_EQUAL(result, 0);
 }
+
 
 static void test_when_3_byte_code_point_is_not_full_then_error()
 {
@@ -140,6 +151,7 @@ static void test_when_3_byte_code_point_is_not_full_then_error()
     ASSERT_EQUAL(result, 0);
 }
 
+
 static void test_when_4_byte_code_point_is_not_full_then_error()
 {
     uint32_t result = 0;
@@ -149,6 +161,7 @@ static void test_when_4_byte_code_point_is_not_full_then_error()
     ASSERT_EQUAL(bytes_read, -1);
     ASSERT_EQUAL(result, 0);
 }
+
 
 static void test_when_cursor_higher_than_size_then_error()
 {
@@ -160,6 +173,7 @@ static void test_when_cursor_higher_than_size_then_error()
     ASSERT_EQUAL(result, 0);
 }
 
+
 static void test_when_passing_invalid_start_byte_then_raise()
 {
     uint32_t result = 0;
@@ -169,6 +183,7 @@ static void test_when_passing_invalid_start_byte_then_raise()
     ASSERT_EQUAL(bytes_read, -1);
     ASSERT_EQUAL(result, 0);
 }
+
 
 static void test_when_2nd_byte_in_2byte_code_point_is_invalid_then_raise()
 {
@@ -180,6 +195,7 @@ static void test_when_2nd_byte_in_2byte_code_point_is_invalid_then_raise()
     ASSERT_EQUAL(result, 0);
 }
 
+
 static void test_when_2nd_byte_in_3byte_code_point_is_invalid_then_raise()
 {
     uint32_t result         = 0;
@@ -189,6 +205,7 @@ static void test_when_2nd_byte_in_3byte_code_point_is_invalid_then_raise()
     ASSERT_EQUAL(bytes_read, -1);
     ASSERT_EQUAL(result, 0);
 }
+
 
 static void test_when_3nd_byte_in_3byte_code_point_is_invalid_then_raise()
 {
@@ -200,6 +217,7 @@ static void test_when_3nd_byte_in_3byte_code_point_is_invalid_then_raise()
     ASSERT_EQUAL(result, 0);
 }
 
+
 static void test_when_2nd_byte_in_4byte_code_point_is_invalid_then_raise()
 {
     uint32_t result         = 0;
@@ -209,6 +227,7 @@ static void test_when_2nd_byte_in_4byte_code_point_is_invalid_then_raise()
     ASSERT_EQUAL(bytes_read, -1);
     ASSERT_EQUAL(result, 0);
 }
+
 
 static void test_when_3nd_byte_in_4byte_code_point_is_invalid_then_raise()
 {
@@ -220,6 +239,7 @@ static void test_when_3nd_byte_in_4byte_code_point_is_invalid_then_raise()
     ASSERT_EQUAL(result, 0);
 }
 
+
 static void test_when_4th_byte_in_4byte_code_point_is_invalid_then_raise()
 {
     uint32_t result         = 0;
@@ -229,6 +249,7 @@ static void test_when_4th_byte_in_4byte_code_point_is_invalid_then_raise()
     ASSERT_EQUAL(bytes_read, -1);
     ASSERT_EQUAL(result, 0);
 }
+
 
 static void test_when_code_point_isalpha_then_return_true()
 {
@@ -241,6 +262,7 @@ static void test_when_code_point_isalpha_then_return_true()
     ASSERT_TRUE(is_alpha);
 }
 
+
 static void test_when_code_point_is_not_alpha_then_return_false()
 {
     uint32_t code_point = '/';
@@ -252,6 +274,7 @@ static void test_when_code_point_is_not_alpha_then_return_false()
     ASSERT_FALSE(is_alpha);
 }
 
+
 static void test_when_code_point_is_digit()
 {
     uint32_t code_point = '9';
@@ -262,6 +285,99 @@ static void test_when_code_point_is_digit()
     is_digit            = utf8_is_digit(code_point);
     ASSERT_FALSE(is_digit);
 }
+
+
+static void test_when_buffer_contains_invalid_chars_then_raise_2()
+{
+    // test validity check in STATE_B
+    char buffer[] = { (char)0xEE, (char)0xCF };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_FALSE(is_valid);
+}
+
+
+static void test_when_buffer_contains_valid_code_point_state_D()
+{
+    // test validity check in STATE_D
+    char buffer[] = { (char)0xED, (char)0x89, (char)0x80 };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_TRUE(is_valid);
+}
+
+
+static void test_when_buffer_contains_invalid_code_point_state_D()
+{
+    // test validity check in STATE_D
+    char buffer[] = { (char)0xED, (char)0xFF };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_FALSE(is_valid);
+}
+
+
+static void test_when_buffer_contains_valid_code_point_state_E()
+{
+    // test validity check in STATE_E
+    char buffer[] = { (char)0xF1, (char)0x89, (char)0x80, (char)0x80 };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_TRUE(is_valid);
+}
+
+
+static void test_when_buffer_contains_invalid_code_point_state_E()
+{
+    // test validity check in STATE_E
+    char buffer[] = { (char)0xF1, (char)0x7f };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_FALSE(is_valid);
+}
+
+
+static void test_when_buffer_contains_valid_code_point_state_F()
+{
+    // test validity check in STATE_F
+    char buffer[] = { (char)0xF0, (char)0x96, (char)0x80, (char)0x80 };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_TRUE(is_valid);
+}
+
+
+static void test_when_buffer_contains_invalid_code_point_state_F()
+{
+    // test validity check in STATE_F
+    char buffer[] = { (char)0xF0, (char)0x7f };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_FALSE(is_valid);
+}
+
+
+static void test_when_encoding_invalid_value_then_return_error()
+{
+    unsigned char buffer[4] = { 0 };
+    int32_t result          = utf8_encode(0xFFFFFF, buffer);
+
+    ASSERT_EQUAL(result, -1);
+}
+
+
+static void test_get_len()
+{
+    char buffer[] = { (char)0xF1, (char)0x89, (char)0x80, (char)0x80,
+                      (char)0xF1, (char)0x89, (char)0x80, (char)0x80,
+                      (char)0x65 };
+    uint32_t len = utf8_get_len(buffer, sizeof(buffer));
+    ASSERT_EQUAL(len, 3);
+}
+
+
+static void test_get_len_with_invalid_bytes()
+{
+    char buffer[] = { (char)0xF1, (char)0x89, (char)0x80, (char)0x80,
+                      (char)0xF1, (char)0x7f,
+                      (char)0x65 };
+    uint32_t len = utf8_get_len(buffer, sizeof(buffer));
+    ASSERT_EQUAL(len, 0);
+}
+
 
 void test_utf8()
 {
@@ -289,4 +405,14 @@ void test_utf8()
     TEST_CASE(test_when_code_point_isalpha_then_return_true);
     TEST_CASE(test_when_code_point_is_not_alpha_then_return_false);
     TEST_CASE(test_when_code_point_is_digit);
+    TEST_CASE(test_when_buffer_contains_invalid_chars_then_raise_2);
+    TEST_CASE(test_when_buffer_contains_valid_code_point_state_D);
+    TEST_CASE(test_when_buffer_contains_invalid_code_point_state_D);
+    TEST_CASE(test_when_buffer_contains_valid_code_point_state_E);
+    TEST_CASE(test_when_buffer_contains_invalid_code_point_state_E);
+    TEST_CASE(test_when_buffer_contains_valid_code_point_state_F);
+    TEST_CASE(test_when_buffer_contains_invalid_code_point_state_F);
+    TEST_CASE(test_when_encoding_invalid_value_then_return_error);
+    TEST_CASE(test_get_len);
+    TEST_CASE(test_get_len_with_invalid_bytes);
 }

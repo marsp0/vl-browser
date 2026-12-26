@@ -2,7 +2,7 @@
 
 #include "font.h"
 
-#include "platform/opengl.h"
+#include "util/time.h"
 
 #include "dom/hash_str.h"
 
@@ -26,7 +26,7 @@ void global_modules_init()
 {
     hash_str_pool_new();
 
-    platform_opengl_init();
+    time_init();
 
     font_init();
 
