@@ -40,7 +40,7 @@ jobs:
         gcovr -o ./docs/index.html \
                  --html-nested \
                  --html-title "Coverage Report" \
-                 --exclude ".*platform\.c" \
+                 --exclude "*/platform\.c" \
                  --exclude ".*not_implemented\.c" \
                  ./out/src
 
