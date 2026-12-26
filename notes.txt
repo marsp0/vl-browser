@@ -1,4 +1,0 @@
-## platform
-
-- 03.10.2026
-    - load metadata
