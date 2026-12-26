@@ -38,8 +38,8 @@ jobs:
     - name: Run gcovr
       shell: bash
       run: |
-        mkdir -p public
-        gcovr -o ./public/index.html \
+        mkdir -p docs
+        gcovr -o ./docs/index.html \
                  --html-self-contained \
                  --html-nested \
                  --html-single-page \
@@ -50,7 +50,7 @@ jobs:
 
     - uses: actions/upload-artifact@v7
       with:
-        path: ./public/index.html
+        path: ./docs/index.html
         archive: false
 
     - uses: actions/upload-pages-artifact@v4
