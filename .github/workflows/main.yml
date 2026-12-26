@@ -63,7 +63,7 @@ jobs:
             outpath=${filepath//\//#}
             echo $filepath
             echo $outpath
-            echo "./out/gcov/${outpath}.gcov"
-            gcov -a -b -p -t "$filepath" > "./out/gcov/${outpath}.gcov"
+            echo "./out/gcov/${name}.gcov"
+            gcov -a -b -p -t "$filepath" > "./out/gcov/${name}.gcov"
         done
         ls ./out/gcov
