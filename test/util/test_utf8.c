@@ -350,6 +350,15 @@ static void test_when_buffer_contains_invalid_code_point_state_F()
 }
 
 
+static void test_when_encoding_invalid_value_then_return_error()
+{
+    unsigned char buffer[4] = { 0 };
+    int32_t result          = utf8_encode(0xFFFFFF, buffer);
+
+    ASSERT_EQUAL(result, -1);
+}
+
+
 void test_utf8()
 {
     TEST_CASE(test_when_buffer_is_valid_then_return_normally);
@@ -383,4 +392,5 @@ void test_utf8()
     TEST_CASE(test_when_buffer_contains_invalid_code_point_state_E);
     TEST_CASE(test_when_buffer_contains_valid_code_point_state_F);
     TEST_CASE(test_when_buffer_contains_invalid_code_point_state_F);
+    TEST_CASE(test_when_encoding_invalid_value_then_return_error);
 }
