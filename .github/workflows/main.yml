@@ -60,10 +60,10 @@ jobs:
             # skip files that are not source code
             [[ $name == src/* && $name == *.c ]] || continue
             filepath="./out/${name}"
-            outpath=${filepath//\//#}
+            outpath=${name//\//#}
             echo $filepath
             echo $outpath
-            echo "./out/gcov/${name}.gcov"
-            gcov -a -b -p -t "$filepath" > "./out/gcov/${name}.gcov"
+            echo "./out/gcov/${outpath}.gcov"
+            gcov -a -b -p -t "$filepath" > "./out/gcov/${outpath}.gcov"
         done
         ls ./out/gcov
