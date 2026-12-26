@@ -9,25 +9,41 @@ on:
 
 jobs:
   Build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
 
     - name: Install dependecies
       shell: bash
-      run: sudo apt install -y libegl1-mesa libgles2-mesa-dev mesa-utils-extra && mkdir ./out
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential libegl1 libgl-dev libegl-dev python3-pip
+        pip3 install "gcovr>=8.0"
+        mkdir ./out
 
     - name: Build Browser (release)
       shell: bash
-      run: make clean && make vl
+      run: |
+        make clean
+        make vl
 
     - name: Build Tests (release)
       shell: bash
-      run: make clean && make tvl
+      run: |
+        make clean
+        make tvl
+
+    - name: Run Tests (release)
+      shell: bash
+      run: ./out/tvl
 
     - name: Build Tests
       shell: bash
-      run: make clean && make tvl debug=1
+      run: |
+        make clean
+        make tvl debug=1
 
     - name: Run Tests
       shell: bash
@@ -37,9 +53,18 @@ jobs:
       shell: bash
       run: find ./out/ -name "tvl-test_*" -type f -delete
 
-    - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@v5
+    - name: Run gcovr
+      shell: bash
+      run: gcovr -o coverage.html 
+                 --html-self-contained 
+                 --html-nested 
+                 --html-single-page 
+                 --html-title "Coverage Report" 
+                 --no-html-syntax-highlighting 
+                 --print-summary
+                 ./out/src
+
+    - uses: actions/upload-artifact@v7
       with:
-        fail_ci_if_error: true
-        disable_telem: true
-        token: ${{ secrets.CODECOV_TOKEN }}
+        path: ./coverage.html
+        archive: false
