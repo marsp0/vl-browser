@@ -22,7 +22,7 @@ jobs:
       shell: bash
       run: |
         apt-get update
-        apt-get install -y build-essential libegl1 libgl-dev libegl-dev
+        apt-get install -y build-essential libegl1 libgl-dev libegl-dev git
         mkdir ./out
 
     - name: Build Browser (release)
