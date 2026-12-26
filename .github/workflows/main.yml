@@ -55,7 +55,7 @@ jobs:
 
     - name: Run gcovr
       shell: bash
-      run: gcovr -o coverage.html --html-self-contained --html-single-page --html-title "Coverage Report" --no-html-syntax-highlighting ./out/src
+      run: gcovr -o coverage.html --html-self-contained --html-nested --html-single-page --html-title "Coverage Report" --no-html-syntax-highlighting ./out/src
 
     - uses: actions/upload-artifact@v7
       with:
