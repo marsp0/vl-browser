@@ -359,6 +359,16 @@ static void test_when_encoding_invalid_value_then_return_error()
 }
 
 
+static void test_get_len()
+{
+    char buffer[] = { (char)0xF1, (char)0x89, (char)0x80, (char)0x80,
+                      (char)0xF1, (char)0x89, (char)0x80, (char)0x80,
+                      (char)0x65 };
+    uint32_t len = utf8_get_len(buffer, sizeof(buffer));
+    ASSERT_EQUAL(len, 3);
+}
+
+
 void test_utf8()
 {
     TEST_CASE(test_when_buffer_is_valid_then_return_normally);
@@ -393,4 +403,5 @@ void test_utf8()
     TEST_CASE(test_when_buffer_contains_valid_code_point_state_F);
     TEST_CASE(test_when_buffer_contains_invalid_code_point_state_F);
     TEST_CASE(test_when_encoding_invalid_value_then_return_error);
+    TEST_CASE(test_get_len);
 }
