@@ -55,7 +55,7 @@ jobs:
 
     - name: Run gcovr
       shell: bash
-      run: gcovr --html-details coverage.html --html-self-contained --html-single-page --html-title "Coverage Report" --exclude '.*test[^/]*$' ./out
+      run: gcovr --html-details coverage.html --html-self-contained --html-single-page --html-title "Coverage Report" ./out/src
 
     - uses: actions/upload-artifact@v7
       with:
