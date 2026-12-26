@@ -61,9 +61,10 @@ jobs:
             [[ $name == src/* && $name == *.c ]] || continue
             filepath="./out/${name}"
             outpath=${name//\//#}
-            echo $filepath
-            echo $outpath
-            echo "./out/gcov/${outpath}.gcov"
             gcov -a -b -p -t "$filepath" > "./out/gcov/${outpath}.gcov"
         done
-        ls ./out/gcov
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: coverage-files
+        path: ./out/gcov
