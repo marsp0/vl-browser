@@ -1,7 +1,5 @@
 #include "global_modules.h"
 
-#include "font.h"
-
 #include "util/time.h"
 
 #include "dom/hash_str.h"
@@ -28,8 +26,6 @@ void global_modules_init()
 
     time_init();
 
-    font_init();
-
     html_tags_init();
     html_attrs_init();
     html_populate_namespaces();
@@ -52,8 +48,6 @@ void global_modules_init()
 
 void global_modules_free()
 {
-    font_free();
-
     hash_str_pool_free();
 
     html_tokenizer_global_free();

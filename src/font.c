@@ -18,7 +18,7 @@
 #include "util/file.h"
 #include "dom/hash_str.h"
 
-#include "platform/opengl.h"
+#include "platform/platform.h"
 
 /********************/
 /*      defines     */
