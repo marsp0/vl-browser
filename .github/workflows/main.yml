@@ -52,28 +52,10 @@ jobs:
       shell: bash
       run: find ./out/ -name "tvl-test_*" -type f -delete
 
-    - name: Run GCOV on changed files
-      shell: bash
-      run: |
-        mkdir -p ./out/gcov
-        for name in $(git diff --name-only origin/master); do
-            # skip files that are not source code
-            [[ $name == src/* && $name == *.c ]] || continue
-
-            filepath="./out/${name}"
-
-            #replace "/" with "#"
-            outpath="./out/gcov/${name//\//#}.txt"
-
-            # generate full report
-            gcov -a -b -p -t "$filepath" > "$outpath"
-
-            # generate summary
-            cat $outpath | grep -H '^function .* called ' >> ./out/gcov/report.txt
-        done
-
-    - uses: actions/upload-artifact@v7
+    - name: Generate HTML Report
+      uses: threeal/gcovr-action@v1.2.0
       with:
-        name: coverage-files
-        path: ./out/gcov
-        archive: false
+        html-out: coverage.html
+        html-details: true
+        html-title: My Project Test Coverage Report
+        html-theme: github.green
