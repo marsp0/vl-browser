@@ -42,16 +42,9 @@ jobs:
         gcovr -o ./docs/index.html \
                  --html-self-contained \
                  --html-nested \
-                 --html-single-page \
                  --html-title "Coverage Report" \
                  --no-html-syntax-highlighting \
-                 --print-summary \
                  ./out/src
-
-    - uses: actions/upload-artifact@v7
-      with:
-        path: ./docs/index.html
-        archive: false
 
     - uses: actions/upload-pages-artifact@v4
       with:
