@@ -287,13 +287,13 @@ static void test_when_code_point_is_digit()
 }
 
 
-// static void test_when_buffer_contains_invalid_chars_then_raise_2()
-// {
-//     // test validity check in STATE_B
-//     char buffer[] = { (char)0xEE, (char)0xCF };
-//     bool is_valid = utf8_validate(buffer, sizeof(buffer));
-//     ASSERT_FALSE(is_valid);
-// }
+static void test_when_buffer_contains_invalid_chars_then_raise_2()
+{
+    // test validity check in STATE_B
+    char buffer[] = { (char)0xEE, (char)0xCF };
+    bool is_valid = utf8_validate(buffer, sizeof(buffer));
+    ASSERT_FALSE(is_valid);
+}
 
 
 // static void test_when_buffer_contains_valid_code_point_state_D()
@@ -334,7 +334,7 @@ static void test_when_code_point_is_digit()
 
 // static void test_when_buffer_contains_valid_code_point_state_F()
 // {
-//     // test validity check in STATE_E
+//     // test validity check in STATE_F
 //     char buffer[] = { (char)0xF0, (char)0x96, (char)0x80, (char)0x80 };
 //     bool is_valid = utf8_validate(buffer, sizeof(buffer));
 //     ASSERT_TRUE(is_valid);
@@ -343,7 +343,7 @@ static void test_when_code_point_is_digit()
 
 // static void test_when_buffer_contains_invalid_code_point_state_F()
 // {
-//     // test validity check in STATE_E
+//     // test validity check in STATE_F
 //     char buffer[] = { (char)0xF0, (char)0x7f };
 //     bool is_valid = utf8_validate(buffer, sizeof(buffer));
 //     ASSERT_FALSE(is_valid);
@@ -376,7 +376,7 @@ void test_utf8()
     TEST_CASE(test_when_code_point_isalpha_then_return_true);
     TEST_CASE(test_when_code_point_is_not_alpha_then_return_false);
     TEST_CASE(test_when_code_point_is_digit);
-    // TEST_CASE(test_when_buffer_contains_invalid_chars_then_raise_2);
+    TEST_CASE(test_when_buffer_contains_invalid_chars_then_raise_2);
     // TEST_CASE(test_when_buffer_contains_valid_code_point_state_D);
     // TEST_CASE(test_when_buffer_contains_invalid_code_point_state_D);
     // // TEST_CASE(test_when_buffer_contains_valid_code_point_state_E);
