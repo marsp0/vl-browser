@@ -1,6 +1,7 @@
 #include "test_utils.h"
 
 #include "util/test_utf8.h"
+#include "util/test_time.h"
 #include "dom/test_hash_str.h"
 #include "dom/test_node.h"
 
@@ -24,6 +25,7 @@ int32_t main()
     global_modules_init();
 
     TEST_GROUP(test_utf8);
+    TEST_GROUP(test_time);
     TEST_GROUP(test_dom_hash_string);
 
     // HTML

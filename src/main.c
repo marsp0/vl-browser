@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <time.h>
 
-#include "time_utils.h"
+#include "util/time.h"
 #include "global_modules.h"
 
 #include "platform/platform.h"

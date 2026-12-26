@@ -1,6 +1,6 @@
 #include "global_modules.h"
 
-#include "time_utils.h"
+#include "util/time.h"
 
 #include "dom/hash_str.h"
 

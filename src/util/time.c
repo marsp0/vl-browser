@@ -1,4 +1,4 @@
-#include "time_utils.h"
+#include "time.h"
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -29,23 +29,23 @@ static bool initialized 	= false;
 
 void time_init()
 {
-	if (initialized)
-	{
-		return;
-	}
+    if (initialized)
+    {
+        return;
+    }
 
-	struct timespec time;
-	clock_gettime(CLOCK_REALTIME, &time);
-	offset = time.tv_sec;
-	initialized = true;
+    struct timespec time;
+    clock_gettime(CLOCK_REALTIME, &time);
+    offset = time.tv_sec;
+    initialized = true;
 }
 
 timestamp_t time_now()
 {
     if (!initialized) { time_init(); }
 
-	struct timespec time;
-	clock_gettime(CLOCK_REALTIME, &time);
+    struct timespec time;
+    clock_gettime(CLOCK_REALTIME, &time);
 	
-	return (time.tv_sec - offset) * SECOND + time.tv_nsec;
+    return (time.tv_sec - offset) * SECOND + time.tv_nsec;
 }
