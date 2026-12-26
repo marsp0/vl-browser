@@ -299,7 +299,7 @@ static void test_when_buffer_contains_invalid_chars_then_raise_2()
 static void test_when_buffer_contains_valid_code_point_state_D()
 {
     // test validity check in STATE_D
-    char buffer[] = { (char)0xED, (char)0x80, (char)0x80 };
+    char buffer[] = { (char)0xED, (char)0x89, (char)0x80 };
     bool is_valid = utf8_validate(buffer, sizeof(buffer));
     ASSERT_TRUE(is_valid);
 }
@@ -317,7 +317,7 @@ static void test_when_buffer_contains_invalid_code_point_state_D()
 static void test_when_buffer_contains_valid_code_point_state_E()
 {
     // test validity check in STATE_E
-    char buffer[] = { (char)0xF1, (char)0x80, (char)0x80, (char)0x80 };
+    char buffer[] = { (char)0xF1, (char)0x89, (char)0x80, (char)0x80 };
     bool is_valid = utf8_validate(buffer, sizeof(buffer));
     ASSERT_TRUE(is_valid);
 }
@@ -335,7 +335,7 @@ static void test_when_buffer_contains_invalid_code_point_state_E()
 static void test_when_buffer_contains_valid_code_point_state_F()
 {
     // test validity check in STATE_E
-    char buffer[] = { (char)0xF0, (char)0x90, (char)0x80, (char)0x80 };
+    char buffer[] = { (char)0xF0, (char)0x96, (char)0x80, (char)0x80 };
     bool is_valid = utf8_validate(buffer, sizeof(buffer));
     ASSERT_TRUE(is_valid);
 }
