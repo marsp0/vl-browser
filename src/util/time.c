@@ -29,10 +29,7 @@ static bool initialized 	= false;
 
 void time_init()
 {
-    if (initialized)
-    {
-        return;
-    }
+    if (initialized) { return; }
 
     struct timespec time;
     clock_gettime(CLOCK_REALTIME, &time);
