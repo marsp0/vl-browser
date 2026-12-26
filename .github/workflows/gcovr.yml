@@ -54,8 +54,8 @@ jobs:
         archive: false
 
     - uses: actions/upload-pages-artifact@v4
-        with:
-          path: public
+      with:
+        path: public
 
   deploy:
     needs: build
