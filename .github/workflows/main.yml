@@ -58,6 +58,6 @@ jobs:
         for name in $(git diff --name-only origin/master); do
             # skip files that are not source code
             echo $name
-            [[ $name == */src/* && $name == *.c ]] || continue
+            [[ $name == src/* && $name == *.c ]] || continue
             echo $name
         done
