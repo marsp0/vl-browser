@@ -68,3 +68,4 @@ jobs:
       with:
         name: coverage-files
         path: ./out/gcov
+        archive: false
