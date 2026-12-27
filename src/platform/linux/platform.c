@@ -57,6 +57,7 @@ PFNGLGENTEXTURESPROC                glGenTextures;
 PFNGLBINDTEXTUREPROC                glBindTexture;
 PFNGLBINDTEXTUREUNITPROC            glBindTextureUnit;
 PFNGLCREATETEXTURESPROC             glCreateTextures;
+PFNGLDELETETEXTURESPROC             glDeleteTextures;
 PFNGLTEXPARAMETERIPROC              glTexParameteri;
 PFNGLTEXIMAGE2DPROC                 glTexImage2D;
 PFNGLTEXTUREPARAMETERIPROC          glTextureParameteri;
@@ -274,6 +275,8 @@ void opengl_init()
     assert(glBindTextureUnit);
     glCreateTextures                    = (PFNGLCREATETEXTURESPROC)eglGetProcAddress("glCreateTextures");
     assert(glCreateTextures);
+    glDeleteTextures                    = (PFNGLDELETETEXTURESPROC)eglGetProcAddress("glDeleteTextures");
+    assert(glDeleteTextures);
     glTexParameteri                     = (PFNGLTEXPARAMETERIPROC)eglGetProcAddress("glTexParameteri");
     assert(glTexParameteri);
     glTextureParameteri                 = (PFNGLTEXTUREPARAMETERIPROC)eglGetProcAddress("glTextureParameteri");

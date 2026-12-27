@@ -29,6 +29,7 @@ extern PFNGLGENTEXTURESPROC                 glGenTextures;
 extern PFNGLBINDTEXTUREPROC                 glBindTexture;
 extern PFNGLBINDTEXTUREUNITPROC             glBindTextureUnit;
 extern PFNGLCREATETEXTURESPROC              glCreateTextures;
+extern PFNGLDELETETEXTURESPROC              glDeleteTextures;
 extern PFNGLTEXTUREPARAMETERIPROC           glTextureParameteri;
 extern PFNGLTEXPARAMETERIPROC               glTexParameteri;
 extern PFNGLTEXIMAGE2DPROC                  glTexImage2D;
