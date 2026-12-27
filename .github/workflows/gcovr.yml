@@ -40,9 +40,7 @@ jobs:
         gcovr -o ./docs/index.html \
                  --html-nested \
                  --html-title "Coverage Report - ${{ github.head_ref || github.ref_name }}" \
-                 --exclude ".*platform\.c" \
-                 --exclude ".*not_implemented\.c" \
-                 --exclude ".*font\.c" \
+                 --config ./.github/gcovr.cfg \
                  ./out/src
 
     - uses: actions/upload-pages-artifact@v5
