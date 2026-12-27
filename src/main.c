@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <time.h>
 
-#include "font.h"
+#include "text/font.h"
 #include "util/time.h"
 #include "global_modules.h"
 
