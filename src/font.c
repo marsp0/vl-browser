@@ -366,4 +366,6 @@ void font_free()
         free(first);
         first = b;
     }
+
+    glDeleteTextures(1, &tex_id);
 }
