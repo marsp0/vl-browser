@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <time.h>
 
+#include "font.h"
 #include "util/time.h"
 #include "global_modules.h"
 
@@ -9,11 +10,9 @@
 
 int main()
 {
-    // initialize modules that
-    // - preallocate memory
-    // - need to run code once
     global_modules_init();
     platform_init();
+    font_init();
 
     timestamp_t start;
     timestamp_t end;
@@ -37,6 +36,7 @@ int main()
         }
     }
 
+    font_free();
     platform_free();
     global_modules_free();
 }

@@ -476,5 +476,7 @@ void test_html_tokenizer()
         test_file = files[i];
 
         while (!is_eof) { TEST_CASE(run_tokenizer_test) }
+
+        fclose(file);
     }
 }

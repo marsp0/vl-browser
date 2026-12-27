@@ -367,5 +367,7 @@ void test_css_tokenizer()
         test_file = files[i];
 
         while (!is_eof) { TEST_CASE(run_test_css_tokenizer) }
+
+        fclose(file);
     }
 }

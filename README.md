@@ -1,4 +1,5 @@
 [![Build](https://github.com/marsp0/vl-browser/actions/workflows/main.yml/badge.svg)](https://github.com/marsp0/vl-browser/actions/workflows/main.yml)
+[![Static Badge](https://img.shields.io/badge/gcovr-coverage-blue)](https://marsp0.github.io/vl-browser/index.html)
 
 # VL Browser
 Browser with minimal set of dependencies and no bloat.
