@@ -305,9 +305,9 @@ void platform_init()
 void platform_process_events()
 {
     xcb_generic_event_t* event              = xcb_poll_for_event(conn);
+    xcb_client_message_event_t* client_msg  = NULL;
     // xcb_expose_event_t* expose              = NULL;
     // xcb_key_press_event_t* press            = NULL;
-    xcb_client_message_event_t* client_msg    = NULL;
 
     while (event)
     {
@@ -321,9 +321,9 @@ void platform_process_events()
                 break;
 
             case XCB_CLIENT_MESSAGE:
-
                 client_msg                      = (xcb_client_message_event_t*)event;
                 xcb_client_message_data_t data  = client_msg->data;
+
                 if (data.data32[0] == wm_close)
                 {
                     run = false;

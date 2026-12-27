@@ -10,9 +10,6 @@
 
 int main()
 {
-    // initialize modules that
-    // - preallocate memory
-    // - need to run code once
     global_modules_init();
     platform_init();
     font_init();

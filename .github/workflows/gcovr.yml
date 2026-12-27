@@ -39,7 +39,7 @@ jobs:
         mkdir -p docs
         gcovr -o ./docs/index.html \
                  --html-nested \
-                 --html-title "Coverage Report" \
+                 --html-title "Coverage Report - ${{ github.head_ref || github.ref_name }}" \
                  --exclude ".*platform\.c" \
                  --exclude ".*not_implemented\.c" \
                  ./out/src
