@@ -16,13 +16,13 @@
 #include "css/grammar/test_length.h"
 
 #include "dom/hash_str.h"
-#include "global_modules.h"
+#include "modules.h"
 
 int32_t main()
 {
     TESTS_INIT();
 
-    global_modules_init();
+    modules_init();
 
     TEST_GROUP(test_utf8);
     TEST_GROUP(test_time);
@@ -45,7 +45,7 @@ int32_t main()
 
     int32_t exit_code = TESTS_FAIL_COUNT() > 0 ? 1 : 0;
 
-    global_modules_free();
+    modules_free();
 
     return exit_code;
 }

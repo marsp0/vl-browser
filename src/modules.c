@@ -1,4 +1,4 @@
-#include "global_modules.h"
+#include "modules.h"
 
 #include "util/time.h"
 
@@ -20,7 +20,7 @@
 #include "css/tokenizer/tokenizer.h"
 #include "css/grammar/color_name_map.h"
 
-void global_modules_init()
+void modules_init()
 {
     hash_str_pool_new();
 
@@ -46,7 +46,7 @@ void global_modules_init()
 }
 
 
-void global_modules_free()
+void modules_free()
 {
     hash_str_pool_free();
 

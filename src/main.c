@@ -2,17 +2,18 @@
 #include <stdint.h>
 #include <time.h>
 
-#include "text/font.h"
+#include "text/text.h"
 #include "util/time.h"
-#include "global_modules.h"
-
+#include "modules.h"
 #include "platform/platform.h"
+// #include "renderer/renderer.h"
 
 int main()
 {
-    global_modules_init();
+    modules_init();
     platform_init();
-    font_init();
+    // renderer_init();
+    text_init();
 
     timestamp_t start;
     timestamp_t end;
@@ -26,6 +27,9 @@ int main()
 
         platform_process_events();
 
+        unsigned char txt[] = "sample text";
+        text_draw_simple(txt, sizeof(txt), 100, 100);
+
         end = time_now();
         diff = end - start;
 
@@ -36,7 +40,8 @@ int main()
         }
     }
 
-    font_free();
+    text_free();
+    // renderer_free();
     platform_free();
-    global_modules_free();
+    modules_free();
 }
