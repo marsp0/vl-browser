@@ -1,4 +1,4 @@
-name: gcovr - gh page
+name: coverage
 
 on:
   push:
