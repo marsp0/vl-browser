@@ -1,6 +1,7 @@
 #include "modules.h"
 
 #include "util/time.h"
+#include "platform/platform.h"
 
 #include "dom/hash_str.h"
 
@@ -22,6 +23,7 @@
 
 void modules_init()
 {
+    platform_init();
     hash_str_pool_new();
 
     time_init();
@@ -56,4 +58,5 @@ void modules_free()
     css_parser_types_free();
     css_tokenizer_types_free();
     css_tokenizer_global_free();
+    platform_free();
 }

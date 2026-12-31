@@ -11,7 +11,6 @@
 int main()
 {
     modules_init();
-    platform_init();
     // renderer_init();
     text_init();
 
@@ -42,6 +41,5 @@ int main()
 
     text_free();
     // renderer_free();
-    platform_free();
     modules_free();
 }

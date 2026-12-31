@@ -1,11 +1,15 @@
 # tab here: [	]
 
 # ------------------- files -------------------
-SRC_FILES       := $(shell find src -name "*.c" ! -name "main.c")
+SRC_FILES       := $(shell find src -name "*.c")
 OBJ_FILES       := $(addprefix out/, $(SRC_FILES:.c=.o))
 
-TEST_SRC_FILES   := $(shell find ./test -name "*.c")
-TEST_OBJ_FILES   := $(addprefix out/, $(TEST_SRC_FILES:.c=.o))
+MOCK_FILES      := $(wildcard test/mock/*.c)
+MOCKED          := $(filter $(addprefix %/,$(notdir $(MOCK_FILES))),$(SRC_FILES))
+
+TEST_SRC_FILES  := $(filter-out $(MOCKED),$(SRC_FILES)) $(MOCK_FILES)
+TEST_SRC_FILES  += $(shell find test -name "*.c" ! -path "*/mock/*")
+TEST_OBJ_FILES  := $(addprefix out/, $(TEST_SRC_FILES:.c=.o))
 
 
 # ------------------- compiler -------------------
@@ -27,17 +31,14 @@ endif
 
 
 # ------------------- targets: vl -------------------
-vl: main.o $(OBJ_FILES)
-	$(CC) $(GCCFLAGS) ./out/main.o $(OBJ_FILES) -o ./out/$@ $(LD_FLAGS)
-
-main.o: ./src/main.c
-	$(CC) $(GCC_FLAGS) $(GCC_INCLUDE) -c $< -o ./out/$@
+vl: $(OBJ_FILES)
+	$(CC) $(GCCFLAGS) $(OBJ_FILES) -o ./out/$@ $(LD_FLAGS)
 
 
 # ------------------- targets: test -------------------
 tvl: GCC_INCLUDE += -I./test
-tvl: $(TEST_OBJ_FILES) $(OBJ_FILES)
-	$(CC) $(GCCFLAGS) $(TEST_OBJ_FILES) $(OBJ_FILES) -o ./out/$@ $(LD_FLAGS)
+tvl: $(TEST_OBJ_FILES)
+	$(CC) $(GCCFLAGS) $(TEST_OBJ_FILES) -o ./out/$@ $(LD_FLAGS)
 
 
 # ------------------- targets: obj files -------------------
