@@ -1,7 +1,11 @@
 #include "test_utils.h"
 
+#include "text/test_font.h"
+#include "text/test_text.h"
+
 #include "util/test_utf8.h"
 #include "util/test_time.h"
+
 #include "dom/test_hash_str.h"
 #include "dom/test_node.h"
 
@@ -15,7 +19,6 @@
 #include "css/grammar/test_percentage.h"
 #include "css/grammar/test_length.h"
 
-#include "dom/hash_str.h"
 #include "modules.h"
 
 int32_t main()
@@ -26,6 +29,8 @@ int32_t main()
 
     TEST_GROUP(test_utf8);
     TEST_GROUP(test_time);
+    TEST_GROUP(test_font);
+    TEST_GROUP(test_text);
     TEST_GROUP(test_dom_hash_string);
 
     // HTML

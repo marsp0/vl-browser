@@ -66,6 +66,7 @@ static bool is_eof                      = false;
 static unsigned char line[LINE_CAP]     = { 0 };
 static uint32_t line_size               = 0;
 
+static font_glyph_t replacement         = { 0 };
 static block_t* first                   = NULL;
 
 static uint32_t tex_id                  = 0;
@@ -276,6 +277,12 @@ static void font_init_data()
         {
             font_glyph_t glyph = font_parse_glyph_data();
             append_glyph(&glyph);
+
+            // todo: regenerage font to include actual replacement 0xfffd
+            if (glyph.cp == 9647)
+            {
+                replacement = glyph;
+            }
         }
 
         is_eof = file_read_line(file, line, &line_size, LINE_CAP);
@@ -327,11 +334,16 @@ font_glyph_t font_get_glyph(uint32_t cp)
     uint32_t* code_points = NULL;
     uint32_t idx = 0;
 
-    while (true)
+    while (cur)
     {
         if (cur->code_points[BLOCK_SIZE - 1] > cp) { break; }
 
         cur = cur->next;
+    }
+
+    if (!cur)
+    {
+        return replacement;
     }
 
     code_points = cur->code_points;

@@ -1,5 +1,6 @@
 #include "modules.h"
 
+#include "text/text.h"
 #include "util/time.h"
 #include "platform/platform.h"
 
@@ -26,6 +27,7 @@ void modules_init()
     platform_init();
     hash_str_pool_new();
 
+    text_init();
     time_init();
 
     html_tags_init();
@@ -51,6 +53,8 @@ void modules_init()
 void modules_free()
 {
     hash_str_pool_free();
+
+    text_free();
 
     html_tokenizer_global_free();
     html_named_char_ref_map_free();
