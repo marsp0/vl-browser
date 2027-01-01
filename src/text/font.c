@@ -327,7 +327,7 @@ void font_init()
 }
 
 
-font_glyph_t font_get_glyph(uint32_t cp)
+const font_glyph_t* font_get_glyph(uint32_t cp)
 {
     block_t* cur = first;
     font_glyph_t* glyphs = NULL;
@@ -343,11 +343,11 @@ font_glyph_t font_get_glyph(uint32_t cp)
 
     if (!cur)
     {
-        return replacement;
+        return &replacement;
     }
 
+    glyphs      = cur->glyphs;
     code_points = cur->code_points;
-    glyphs = cur->glyphs;
 
     for (uint32_t i = 0; i < BLOCK_SIZE; i++)
     {
@@ -358,7 +358,7 @@ font_glyph_t font_get_glyph(uint32_t cp)
         }
     }
 
-    return glyphs[idx];
+    return &glyphs[idx];
 }
 
 

@@ -14,7 +14,7 @@ typedef struct
     int32_t x_advance;
 } font_glyph_t;
 
-void            font_init();
-font_glyph_t    font_get_glyph(uint32_t cp);
-uint32_t        font_get_atlas();
-void            font_free();
+void                font_init();
+const font_glyph_t* font_get_glyph(uint32_t cp);
+uint32_t            font_get_atlas();
+void                font_free();

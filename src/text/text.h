@@ -4,7 +4,7 @@
 
 typedef struct
 {
-    uint32_t tmp;    
+    uint32_t tmp;
 } text_layout_t;
 
 
