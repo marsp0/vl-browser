@@ -327,7 +327,7 @@ void font_init()
 }
 
 
-const font_glyph_t* font_get_glyph(uint32_t cp)
+const font_glyph_t* font_glyph_get(uint32_t cp)
 {
     block_t* cur = first;
     font_glyph_t* glyphs = NULL;

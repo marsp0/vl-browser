@@ -2,7 +2,7 @@
 
 #include <stdint.h>
 
-typedef struct
+typedef struct font_glyph_t
 {
     uint32_t cp;
     int32_t x;
@@ -15,6 +15,6 @@ typedef struct
 } font_glyph_t;
 
 void                font_init();
-const font_glyph_t* font_get_glyph(uint32_t cp);
-uint32_t            font_get_atlas();
+const font_glyph_t* font_glyph_get(uint32_t cp);
+uint32_t            font_atlas_get();
 void                font_free();
